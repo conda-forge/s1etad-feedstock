@@ -3,7 +3,6 @@ schema_version: 1
 context:
   name: s1etad
   version: "0.6.1"
-  python_min: "3.10"
 
 package:
   name: ${{ name|lower }}
@@ -42,20 +41,20 @@ requirements:
 
 tests:
   - python:
-      imports:
-        - s1etad
-        - s1etad.cli
-      pip_check: true
       python_version:
         - ${{ python_min }}.*
         - "*"
+      imports:
+        - ${{ name }}
+        - s1etad.cli
+      pip_check: true
   - files:
       source:
         - tests
     requirements:
       run:
-        - pip
         - python ${{ python_min }}.*
+        - pip
         - pytest
         - pytest-lazy-fixtures
         - pooch
